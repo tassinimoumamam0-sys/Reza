@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educ-Africa - Plateforme Éducative & IA Tuteur</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🎓</text></svg>">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            forest: '#1B5E20',
+                            darkEmerald: '#0F3D1A',
+                            gold: '#FBC02D',
+                            amber: '#FFA000',
+                            bgLight: '#F5F7FA',
+                            cardDark: '#1E2522',
+                            mtn: '#FFCC00',
+                            moov: '#009688',
+                            celtiis: '#E53935'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(27, 94, 32, 0.2);
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(27, 94, 32, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-brand-bgLight font-sans min-h-screen flex flex-col antialiased">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showTab('news')">
+                <div class="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center border border-brand-forest/20 shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-brand-forest text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-brand-forest font-extrabold text-lg tracking-tight leading-none">Educ-Africa</h1>
+                    <span class="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">Savoir Académique Contrôlé</span>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center space-x-3">
+                <!-- Premium Badge -->
+                <div id="premiumBadge" onclick="openPaywall()" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full border cursor-pointer transition-all duration-200 hover:scale-105">
+                    <i id="badgeIcon" class="fa-solid text-xs"></i>
+                    <span id="badgeText" class="text-xs font-bold uppercase tracking-wider"></span>
+                </div>
+
+                <!-- Profile Picker Dropdown -->
+                <div class="relative">
+                    <button onclick="toggleDropdown('profileDropdown')" class="flex items-center space-x-2 bg-gray-100 hover:bg-gray-200 text-gray-800 px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-200">
+                        <i class="fa-solid fa-user text-brand-forest"></i>
+                        <span id="currentUserName">Amina Soglo</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-gray-500"></i>
+                    </button>
+                    <!-- Dropdown Options -->
+                    <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-64 bg-white border border-gray-200 rounded-xl shadow-xl py-2 z-50 animate-fade-in">
+                        <div class="px-4 py-2 border-b border-gray-100">
+                            <span class="text-xs font-bold text-gray-400 uppercase">Changer d'utilisateur</span>
+                        </div>
+                        <button onclick="switchUser('student_1')" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-brand-bgLight text-left transition-colors">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs">AS</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-gray-800">Amina Soglo</h4>
+                                    <p class="text-[10px] text-gray-500">Étudiante • Compte Gratuit</p>
+                                </div>
+                            </div>
+                            <i id="checkStudent" class="fa-solid fa-circle-check text-brand-forest hidden"></i>
+                        </button>
+                        <button onclick="switchUser('admin_1')" class="w-full flex items-center justify-between px-4 py-2.5 hover:bg-brand-bgLight text-left transition-colors">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-8 h-8 rounded-full bg-brand-forest/10 text-brand-forest flex items-center justify-center font-bold text-xs">MT</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-gray-800">Mamadou Tassini</h4>
+                                    <p class="text-[10px] text-gray-500">Administrateur • Premium</p>
+                                </div>
+                            </div>
+                            <i id="checkAdmin" class="fa-solid fa-circle-check text-brand-forest hidden"></i>
+                        </button>
+                        <div class="border-t border-gray-100 mt-2 pt-2 px-4">
+                            <button onclick="expireSubscription()" class="w-full text-xs text-center font-medium text-red-600 hover:text-red-700 py-1 bg-red-50 hover:bg-red-100 rounded transition-colors">
+                                <i class="fa-solid fa-hourglass-end mr-1"></i> Simuler fin d'abonnement
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Sidebar: Channels & Study Groups List -->
+        <aside class="lg:col-span-4 flex flex-col space-y-6">
+            
+            <!-- Core Navigation Cards -->
+            <div class="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm space-y-1">
+                <h3 class="text-xs font-bold text-gray-400 uppercase tracking-widest px-2 mb-3">Navigation</h3>
+                
+                <button onclick="showTab('news')" id="tabBtnNews" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-gray-50 text-gray-700">
+                    <i class="fa-solid fa-newspaper text-brand-forest text-base w-5"></i>
+                    <span>Fil d'Actualités</span>
+                    <span class="ml-auto bg-brand-forest text-white text-[10px] px-2 py-0.5 rounded-full" id="newsBadgeCount">1</span>
+                </button>
+
+                <button onclick="showTab('groups')" id="tabBtnGroups" class="w-full flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 hover:bg-gray-50 text-gray-700">
+                    <i class="fa-solid fa-users-rectangle text-brand-forest text-base w-5"></i>
+                    <span>Filières d'Études</span>
+                    <span class="ml-auto bg-brand-amber text-brand-darkEmerald font-bold text-[10px] px-2 py-0.5 rounded-full">3</span>
+                </button>
+            </div>
+
+            <!-- Quick African Academic Banner -->
+            <div class="bg-gradient-to-tr from-brand-forest to-brand-darkEmerald rounded-2xl p-5 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10">
+                    <span class="bg-brand-gold text-brand-darkEmerald text-[10px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider">Vision</span>
+                    <h4 class="font-serif font-bold text-lg mt-2 text-brand-gold leading-tight">L'Équité de l'Information</h4>
+                    <p class="text-xs text-gray-200 mt-2 leading-relaxed font-light">
+                        Educ-Africa centralise le savoir universitaire béninois (ENA/UAC). Les documents officiels sont contrôlés pour garantir une formation saine et rigoureuse.
+                    </p>
+                </div>
+                <div class="absolute -right-8 -bottom-8 opacity-10">
+                    <i class="fa-solid fa-earth-africa text-[140px]"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Side: Content Area Grid -->
+        <section class="lg:col-span-8">
+            
+            <!-- VIEW A: NEWS FEED SCREEN -->
+            <div id="viewNews" class="space-y-6">
+                <!-- Hero Header -->
+                <div class="bg-gradient-to-r from-brand-forest to-brand-darkEmerald rounded-2xl p-6 text-white shadow-md flex items-center justify-between relative overflow-hidden">
+                    <div class="relative z-10 max-w-[70%]">
+                        <h2 class="font-serif font-bold text-2xl text-brand-gold">Fil d'Actualité Académique</h2>
+                        <p class="text-xs text-gray-200 mt-1.5 leading-relaxed font-light">
+                            Annonces officielles vérifiées et certifiées par vos professeurs et administrateurs d'UAC & ENA.
+                        </p>
+                    </div>
+                    <i class="fa-regular fa-newspaper text-brand-gold/15 text-7xl absolute right-6 top-1/2 -translate-y-1/2"></i>
+                </div>
+
+                <!-- Admin Action Banner -->
+                <div id="adminPostAction" class="hidden bg-white border border-dashed border-brand-forest/40 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center">
+                            <i class="fa-solid fa-plus-circle text-brand-forest"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-800">Publier une annonce officielle</h4>
+                            <p class="text-xs text-gray-500">Visible par tous les étudiants d'Educ-Africa</p>
+                        </div>
+                    </div>
+                    <button onclick="openModal('createPostModal')" class="bg-brand-forest hover:bg-brand-darkEmerald text-white font-semibold text-xs px-4 py-2 rounded-xl shadow transition-all duration-200">
+                        Nouveau Post
+                    </button>
+                </div>
+
+                <!-- Filter Chips -->
+                <div class="space-y-2">
+                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest">Filtrer par filière d'études</h4>
+                    <div class="flex flex-wrap gap-2" id="newsFiltersContainer">
+                        <!-- Dynamic Chips populated by JS -->
+                    </div>
+                </div>
+
+                <!-- News Feed Cards Container -->
+                <div id="newsFeedList" class="space-y-4">
+                    <!-- Dynamic News Cards -->
+                </div>
+            </div>
+
+            <!-- VIEW B: GROUPS LIST SCREEN -->
+            <div id="viewGroups" class="hidden space-y-6">
+                <!-- Hero Header -->
+                <div class="bg-gradient-to-r from-brand-gold to-brand-amber rounded-2xl p-6 text-brand-darkEmerald shadow-md flex items-center justify-between relative overflow-hidden">
+                    <div class="relative z-10 max-w-[70%]">
+                        <h2 class="font-serif font-bold text-2xl">Groupes & Filières Académiques</h2>
+                        <p class="text-xs text-brand-darkEmerald/85 mt-1.5 leading-relaxed font-medium">
+                            Accédez aux documents d'études validés, discutez et collaborez avec l'IA Tuteur exclusive.
+                        </p>
+                    </div>
+                    <i class="fa-solid fa-users text-brand-darkEmerald/10 text-7xl absolute right-6 top-1/2 -translate-y-1/2"></i>
+                </div>
+
+                <!-- Admin Action Create Group -->
+                <div id="adminGroupAction" class="hidden bg-white border border-dashed border-brand-forest/40 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center">
+                            <i class="fa-solid fa-folder-plus text-brand-forest"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-gray-800">Créer une filière d'étude</h4>
+                            <p class="text-xs text-gray-500">Ajouter un nouveau canal éducatif de l'UAC / ENA</p>
+                        </div>
+                    </div>
+                    <button onclick="openModal('createGroupModal')" class="bg-brand-forest hover:bg-brand-darkEmerald text-white font-semibold text-xs px-4 py-2 rounded-xl shadow transition-all duration-200">
+                        Ajouter Groupe
+                    </button>
+                </div>
+
+                <div class="space-y-3" id="groupsListContainer">
+                    <!-- Dynamic Group Cards populated by JS -->
+                </div>
+            </div>
+
+            <!-- VIEW C: GROUP WORKSPACE (DOCUMENTS & IA TUTOR RAG) -->
+            <div id="viewWorkspace" class="hidden space-y-6">
+                <!-- Workspace Title Card -->
+                <div class="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <button onclick="showTab('groups')" class="w-8 h-8 rounded-full hover:bg-gray-100 flex items-center justify-center text-gray-600 transition-colors">
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                        <div>
+                            <h2 id="workspaceFiliereTitle" class="text-xl font-bold text-brand-forest font-serif">Génie Logiciel (UAC)</h2>
+                            <p id="workspaceFiliereDesc" class="text-xs text-gray-500">Conception logicielle et développement mobile.</p>
+                        </div>
+                    </div>
+
+                    <!-- Workspaces tabs toggle buttons (M3 style) -->
+                    <div class="flex border-b border-gray-100">
+                        <button onclick="toggleWorkspaceSubTab('docs')" id="wsTabBtnDocs" class="flex-1 py-3 text-center text-sm font-bold border-b-2 border-brand-forest text-brand-forest transition-colors">
+                            <i class="fa-solid fa-book-open mr-2"></i> Documents Officiels
+                        </button>
+                        <button onclick="toggleWorkspaceSubTab('ai')" id="wsTabBtnAi" class="flex-1 py-3 text-center text-sm font-bold border-b-2 border-transparent text-gray-500 hover:text-gray-700 transition-colors">
+                            <i class="fa-solid fa-robot mr-2"></i> IA Tuteur RAG
+                        </button>
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 1: DOCUMENTS LIST -->
+                <div id="wsSubTabDocs" class="space-y-4">
+                    <!-- Add Document (Admin Only) -->
+                    <div id="adminDocAction" class="hidden bg-white border border-dashed border-brand-forest/40 rounded-2xl p-4 flex items-center justify-between shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-file-circle-plus text-brand-forest text-xl"></i>
+                            <div>
+                                <h4 class="text-sm font-bold text-gray-800">Ajouter un document officiel</h4>
+                                <p class="text-xs text-gray-500">Sera automatiquement indexé pour l'IA Tuteur</p>
+                            </div>
+                        </div>
+                        <button onclick="openModal('addDocumentModal')" class="bg-brand-forest hover:bg-brand-darkEmerald text-white font-semibold text-xs px-4 py-2 rounded-xl shadow transition-all duration-200">
+                            Ajouter PDF/Texte
+                        </button>
+                    </div>
+
+                    <!-- Documents items container -->
+                    <div id="workspaceDocsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Dynamic Document items -->
+                    </div>
+                </div>
+
+                <!-- SUB-VIEW 2: IA TUTOR INTEGRATIVE INTERACTIVE CHAT -->
+                <div id="wsSubTabAi" class="hidden bg-white rounded-2xl border border-gray-200 shadow-sm flex flex-col h-[520px] overflow-hidden">
+                    <!-- Chat Header -->
+                    <div class="bg-brand-forest/5 border-b border-gray-100 p-4 flex items-center justify-between">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-brand-forest/10 flex items-center justify-center">
+                                <i class="fa-solid fa-robot text-brand-forest"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-brand-darkEmerald">IA Tuteur d'Educ-Africa</h3>
+                                <p class="text-[10px] text-brand-forest font-semibold flex items-center">
+                                    <span class="w-2 h-2 rounded-full bg-green-500 inline-block mr-1.5 animate-pulse"></span>
+                                    Indexé sur les documents officiels de cette filière
+                                </p>
+                            </div>
+                        </div>
+                        <button onclick="clearChatHistory()" class="text-xs font-semibold text-gray-400 hover:text-red-500 transition-colors">
+                            <i class="fa-solid fa-trash-can mr-1"></i> Vider le chat
+                        </button>
+                    </div>
+
+                    <!-- Chat Message Area -->
+                    <div id="aiChatMessages" class="flex-grow p-4 overflow-y-auto space-y-4 custom-scrollbar bg-slate-50/50">
+                        <!-- Dynamic messages -->
+                    </div>
+
+                    <!-- Loading indicator -->
+                    <div id="aiLoadingIndicator" class="hidden px-4 py-2.5 flex items-center space-x-2 bg-gray-50 border-t border-gray-100">
+                        <div class="flex space-x-1">
+                            <div class="w-2.5 h-2.5 bg-brand-forest rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2.5 h-2.5 bg-brand-forest rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            <div class="w-2.5 h-2.5 bg-brand-forest rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                        </div>
+                        <span class="text-xs text-gray-500 font-semibold italic">L'IA Tuteur cherche dans la base documentaire de ce groupe...</span>
+                    </div>
+
+                    <!-- Input Box -->
+                    <div class="p-4 border-t border-gray-200 bg-white">
+                        <div class="flex space-x-2">
+                            <input type="text" id="aiChatInput" placeholder="Posez une question sur le contenu académique..." class="flex-grow px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-forest focus:border-brand-forest text-sm outline-none transition-all" onkeypress="handleChatKeyPress(event)">
+                            <button onclick="sendAiMessage()" class="bg-brand-forest hover:bg-brand-darkEmerald text-white px-4 rounded-xl transition-all shadow duration-200 flex items-center justify-center">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-darkEmerald text-white py-10 border-t border-brand-forest/20 mt-12">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="flex items-center space-x-2 mb-4">
+                    <i class="fa-solid fa-graduation-cap text-brand-gold text-2xl"></i>
+                    <h3 class="font-serif font-bold text-xl text-brand-gold">Educ-Africa</h3>
+                </div>
+                <p class="text-xs text-gray-300 leading-relaxed font-light">
+                    Plateforme SaaS éducative et IA Tuteur RAG pour l'Université d'Abomey-Calavi (UAC) et l'École Nationale d'Administration (ENA) au Bénin.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-4">Architecture des Rôles</h4>
+                <ul class="text-xs space-y-2 text-gray-300">
+                    <li><strong class="text-brand-gold">Administrateurs :</strong> Gestionnaires exclusifs des documents et actualités.</li>
+                    <li><strong class="text-brand-gold">Étudiants :</strong> Accès tuteur IA RAG, documents et commentaires.</li>
+                    <li><strong class="text-brand-gold">Modèle SaaS :</strong> Essai gratuit d'un mois, puis formule 2 000 FCFA/mois.</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs font-bold text-brand-gold uppercase tracking-widest mb-4">Moyens de Paiement Intégrés</h4>
+                <div class="flex items-center space-x-3">
+                    <div class="px-3 py-1.5 bg-brand-mtn text-black font-extrabold text-xs rounded shadow">MTN Mobile Money</div>
+                    <div class="px-3 py-1.5 bg-brand-moov text-white font-extrabold text-xs rounded shadow">Moov Money</div>
+                    <div class="px-3 py-1.5 bg-brand-celtiis text-white font-extrabold text-xs rounded shadow">Celtiis Pay</div>
+                </div>
+                <p class="text-[11px] text-gray-400 mt-3">
+                    Intégration directe via passerelles de paiement sécurisées béninoises.
+                </p>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-8 pt-6 border-t border-white/5 text-center text-xs text-gray-400">
+            &copy; 2026 Educ-Africa. Tous droits réservés. Développé par Mamadou Tassini.
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         PAYWALL SCREEN (FULLPAGE MODAL)
+         ========================================== -->
+    <div id="paywallModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl relative animate-scale-up">
+            <!-- Modal Close button -->
+            <button onclick="closePaywall()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-500 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Paywall Header -->
+            <div class="bg-gradient-to-tr from-brand-forest to-brand-darkEmerald p-6 text-center text-white relative">
+                <i class="fa-solid fa-gem text-brand-gold text-4xl mb-2 animate-bounce"></i>
+                <h3 class="font-serif font-bold text-2xl text-brand-gold">Formule Premium Educ-Africa</h3>
+                <p class="text-xs text-gray-200 mt-1">Accès illimité aux documents officiels et à l'IA Tuteur RAG</p>
+            </div>
+
+            <!-- Paywall details -->
+            <div class="p-6 space-y-5">
+                <div class="bg-brand-forest/5 rounded-2xl p-4 border border-brand-forest/10 text-center">
+                    <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest">Abonnement Mensuel</span>
+                    <div class="text-3xl font-black text-brand-darkEmerald mt-1">2 000 FCFA <span class="text-sm font-medium text-gray-500">/ mois</span></div>
+                    <p class="text-[11px] text-gray-500 mt-1">Soutenez la plateforme et propulsez votre réussite universitaire !</p>
+                </div>
+
+                <!-- Benefits -->
+                <div class="space-y-2 text-xs text-gray-600">
+                    <div class="flex items-center space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-brand-forest text-base"></i>
+                        <span>Accès illimité aux documents de toutes les filières</span>
+                    </div>
+                    <div class="flex items-center space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-brand-forest text-base"></i>
+                        <span>Requêtes illimitées à l'IA Tuteur RAG exclusive</span>
+                    </div>
+                    <div class="flex items-center space-x-2.5">
+                        <i class="fa-solid fa-circle-check text-brand-forest text-base"></i>
+                        <span>Notifications en temps réel des nouveaux documents administratifs</span>
+                    </div>
+                </div>
+
+                <!-- Payment Form -->
+                <div class="border-t border-gray-100 pt-4 space-y-3">
+                    <label class="text-xs font-bold text-gray-500 uppercase">Sélectionnez votre opérateur Mobile Money</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="selectOperator('MTN')" id="payBtnMtn" class="py-2.5 rounded-xl border-2 border-brand-mtn bg-brand-mtn/10 text-black font-extrabold text-xs flex flex-col items-center justify-center hover:bg-brand-mtn/20 transition-all">
+                            <i class="fa-solid fa-mobile-screen mb-1"></i> MTN MoMo
+                        </button>
+                        <button onclick="selectOperator('MOOV')" id="payBtnMoov" class="py-2.5 rounded-xl border border-gray-200 bg-white text-brand-moov font-extrabold text-xs flex flex-col items-center justify-center hover:bg-brand-moov/5 transition-all">
+                            <i class="fa-solid fa-mobile-screen mb-1"></i> Moov Money
+                        </button>
+                        <button onclick="selectOperator('CELTIIS')" id="payBtnCeltiis" class="py-2.5 rounded-xl border border-gray-200 bg-white text-brand-celtiis font-extrabold text-xs flex flex-col items-center justify-center hover:bg-brand-celtiis/5 transition-all">
+                            <i class="fa-solid fa-mobile-screen mb-1"></i> Celtiis Pay
+                        </button>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-gray-500 uppercase">Numéro de Téléphone Béninois</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-gray-400">+229</span>
+                            <input type="text" id="phoneInput" placeholder="97 00 00 00" class="w-full pl-14 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-forest focus:border-brand-forest outline-none font-semibold text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Payment processing simulation loader -->
+                    <div id="paymentSimulationStatus" class="hidden text-center p-3 bg-brand-forest/5 rounded-xl border border-brand-forest/20 text-xs font-semibold text-brand-darkEmerald">
+                        <i class="fa-solid fa-spinner animate-spin mr-2"></i> Simulation de la passerelle de paiement en cours...
+                    </div>
+
+                    <button onclick="processMobileMoneyPayment()" id="paySubmitBtn" class="w-full bg-brand-forest hover:bg-brand-darkEmerald text-white font-bold py-3 rounded-xl shadow-lg transition-all duration-200 flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved mr-2"></i> Valider le paiement (2 000 FCFA)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: CREATE POST
+         ========================================== -->
+    <div id="createPostModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-scale-up">
+            <button onclick="closeModal('createPostModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-serif font-bold text-xl text-brand-darkEmerald mb-4">Publier une annonce officielle</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Cibler la filière</label>
+                    <select id="createPostGroupSelect" class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm font-semibold">
+                        <!-- Dynamic select options -->
+                    </select>
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Contenu de l'annonce</label>
+                    <textarea id="createPostContent" rows="4" placeholder="Tapez le contenu de votre message officiel..." class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm"></textarea>
+                </div>
+                <button onclick="submitNewPost()" class="w-full bg-brand-forest hover:bg-brand-darkEmerald text-white font-bold py-3 rounded-xl transition-all shadow duration-200">
+                    Publier l'annonce
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: CREATE STUDY GROUP
+         ========================================== -->
+    <div id="createGroupModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-scale-up">
+            <button onclick="closeModal('createGroupModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-serif font-bold text-xl text-brand-darkEmerald mb-4">Créer une nouvelle filière d'études</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Nom de la filière</label>
+                    <input type="text" id="createGroupFiliere" placeholder="ex: Droit des Affaires" class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Description des cours & objectifs</label>
+                    <textarea id="createGroupDesc" rows="3" placeholder="Description courte..." class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm"></textarea>
+                </div>
+                <button onclick="submitNewGroup()" class="w-full bg-brand-forest hover:bg-brand-darkEmerald text-white font-bold py-3 rounded-xl transition-all shadow duration-200">
+                    Créer la filière
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: ADD DOCUMENT TO GROUP
+         ========================================== -->
+    <div id="addDocumentModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative animate-scale-up">
+            <button onclick="closeModal('addDocumentModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="font-serif font-bold text-xl text-brand-darkEmerald mb-4">Déposer un document académique</h3>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Titre du document</label>
+                    <input type="text" id="createDocTitle" placeholder="ex: Chapitre 1 - Introduction à Room" class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm font-semibold">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-500 uppercase">Contenu ou Résumé textuel</label>
+                    <textarea id="createDocContent" rows="6" placeholder="Copiez-collez le texte ou résumé du cours ici. L'IA Tuteur l'indexera instantanément pour répondre aux questions..." class="w-full mt-1 px-3 py-2 rounded-xl border border-gray-300 outline-none focus:ring-2 focus:ring-brand-forest text-sm"></textarea>
+                </div>
+                <button onclick="submitNewDoc()" class="w-full bg-brand-forest hover:bg-brand-darkEmerald text-white font-bold py-3 rounded-xl transition-all shadow duration-200">
+                    Indexer le document
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: READ DOCUMENT VIEW
+         ========================================== -->
+    <div id="readDocumentModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative animate-scale-up">
+            <button onclick="closeModal('readDocumentModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            
+            <span class="text-[10px] font-extrabold text-brand-forest uppercase tracking-wider bg-brand-forest/10 px-2 py-1 rounded">Document Académique</span>
+            <h3 id="readDocTitle" class="font-serif font-bold text-2xl text-brand-darkEmerald mt-2 mb-1">Introduction à Jetpack Compose</h3>
+            <p id="readDocAuthor" class="text-xs text-gray-500 mb-4">Déposé par : Mamadou Tassini</p>
+            
+            <div class="border-t border-gray-100 pt-4 max-h-[350px] overflow-y-auto custom-scrollbar">
+                <p id="readDocContent" class="text-sm text-gray-700 leading-relaxed whitespace-pre-wrap font-light">
+                    <!-- Dynamic doc content -->
+                </p>
+            </div>
+            
+            <div class="border-t border-gray-100 mt-6 pt-4 flex justify-between items-center">
+                <span class="text-xs text-gray-500">Educ-Africa, votre tuteur universitaire de poche</span>
+                <button onclick="closeModal('readDocumentModal')" class="bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs px-4 py-2 rounded-xl transition-colors">
+                    Fermer la lecture
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODAL: COMMENTS INTERACTION DIALOG
+         ========================================== -->
+    <div id="commentsModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative flex flex-col h-[500px] animate-scale-up">
+            <button onclick="closeModal('commentsModal')" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h3 class="font-serif font-bold text-xl text-brand-darkEmerald mb-1">Discussions Académiques</h3>
+            <p class="text-xs text-gray-500 mb-4">Échangez dans le respect mutuel et l'esprit scientifique.</p>
+            
+            <!-- Comments display scroll view -->
+            <div id="commentsList" class="flex-grow overflow-y-auto space-y-3 pr-1 custom-scrollbar">
+                <!-- Dynamic comments items -->
+            </div>
+
+            <!-- Input area -->
+            <div class="border-t border-gray-100 pt-4 mt-4 flex items-center space-x-2">
+                <input type="text" id="commentInput" placeholder="Répondre à cette annonce..." class="flex-grow px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-brand-forest focus:border-brand-forest outline-none text-sm font-light">
+                <button onclick="submitNewComment()" class="bg-brand-forest hover:bg-brand-darkEmerald text-white px-4 py-2.5 rounded-xl transition-all duration-200 shadow flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+</html>

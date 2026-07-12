@@ -1,0 +1,99 @@
+{
+  "users": [
+    {
+      "id": "admin_1",
+      "name": "Mamadou Tassini",
+      "email": "tassinimoumamam0@gmail.com",
+      "role": "ADMIN",
+      "subscriptionStatus": "PREMIUM",
+      "subscriptionExpiry": "2026-12-31"
+    },
+    {
+      "id": "student_1",
+      "name": "Amina Soglo",
+      "email": "amina.soglo@etu.uac.bj",
+      "role": "STUDENT",
+      "subscriptionStatus": "FREE",
+      "subscriptionExpiry": "Expired"
+    }
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "filiere": "Génie Logiciel (UAC)",
+      "description": "Filière centrée sur la conception logicielle, le développement mobile, l'architecture logicielle et l'IA."
+    },
+    {
+      "id": 2,
+      "filiere": "Droit Civil (ENA)",
+      "description": "Études des codes juridiques béninois, droit des personnes et régimes matrimoniaux."
+    },
+    {
+      "id": 3,
+      "filiere": "Sciences Économiques (FADESP)",
+      "description": "Analyse macroéconomique de la zone UEMOA, inflation et régimes de change."
+    }
+  ],
+  "documents": [
+    {
+      "id": 101,
+      "title": "Introduction à Jetpack Compose",
+      "content": "Jetpack Compose est le toolkit moderne de Google pour concevoir des interfaces Android natives. Il simplifie et accélère le développement d'UI. Compose utilise un paradigme déclaratif, ce qui signifie que vous décrivez votre UI en fonction de l'état actuel de l'application, et le framework s'occupe de la mise à jour automatique lorsque l'état change. Les composants principaux sont les fonctions annotées avec @Composable, comme Text(), Column(), Row() et Box(). L'état est géré via des objets 'remember' et 'mutableStateOf' ou 'collectAsState' pour connecter un ViewModel.",
+      "groupId": 1,
+      "addedBy": "Mamadou Tassini"
+    },
+    {
+      "id": 102,
+      "title": "Architecture MVVM sur Android",
+      "content": "L'architecture MVVM (Model-View-ViewModel) est recommandée pour le développement d'applications Android robustes et testables. La View (Jetpack Compose) observe l'état exposé par le ViewModel. Le ViewModel gère la logique de présentation et interagit avec le Repository. Le Repository centralise l'accès aux données, que ce soit une base de données locale (Room) ou une API web (Retrofit). Cette séparation stricte des responsabilités permet de rendre le code modulaire, facile à maintenir et à tester localement sur JVM avec des outils comme Robolectric.",
+      "groupId": 1,
+      "addedBy": "Mamadou Tassini"
+    },
+    {
+      "id": 103,
+      "title": "Les Principes du Droit Civil au Bénin",
+      "content": "Le droit civil au Bénin est fortement inspiré du Code Civil hérité de la période coloniale, réformé par le Code des personnes et de la famille. Les principes clés régissent le mariage, le divorce, la filiation, la succession et les régimes matrimoniaux. Le mariage civil est monogamique, l'âge légal est de 18 ans pour l'homme comme pour la femme. Les successions partagent équitablement les biens entre tous les enfants légitimes, indépendamment du sexe, ce qui assure une équité fondamentale.",
+      "groupId": 2,
+      "addedBy": "Mamadou Tassini"
+    },
+    {
+      "id": 104,
+      "title": "Le Régime de la Propriété Foncière",
+      "content": "La propriété foncière au Bénin est encadrée par le Code Foncier et Domanial. Ce texte instaure le titre foncier comme l'unique preuve absolue de propriété immobilière. La procédure de sécurisation foncière passe par l'obtention de l'Attestation de Détention Coutumière (ADC) puis la transformation en titre foncier auprès de l'ANDF (Agence Nationale du Domaine et du Foncier). Toute transaction immobilière non enregistrée par un notaire et non transcrite au registre foncier est nulle et de nul effet devant les tribunaux.",
+      "groupId": 2,
+      "addedBy": "Mamadou Tassini"
+    },
+    {
+      "id": 105,
+      "title": "Le Franc CFA et la zone UEMOA",
+      "content": "Le Franc CFA de l'Afrique de l'Ouest (XOF) est la monnaie commune des huit pays membres de l'UEMOA (Union Économique et Monétaire Ouest Africaine), dont le Bénin, le Togo, la Côte d'Ivoire, et le Sénégal. La monnaie est émise par la BCEAO (Banque Centrale des États de l'Afrique de l'Ouest) basée à Dakar. Elle bénéficie d'une parité fixe avec l'Euro (1 Euro = 655,957 FCFA) et d'une garantie de convertibilité assurée par le Trésor public français, ce qui maintient l'inflation à un niveau relativement bas dans la sous-région.",
+      "groupId": 3,
+      "addedBy": "Mamadou Tassini"
+    }
+  ],
+  "posts": [
+    {
+      "id": 201,
+      "author": "Mamadou Tassini (Admin)",
+      "content": "Bonjour à tous les étudiants de Génie Logiciel ! Le document sur l'architecture MVVM a été ajouté. N'hésitez pas à poser vos questions au Tuteur IA !",
+      "groupId": 1,
+      "timestamp": "2026-06-29T10:00:00Z"
+    }
+  ],
+  "comments": [
+    {
+      "id": 301,
+      "author": "Amina Soglo",
+      "content": "Merci Monsieur ! Est-ce que le Tuteur IA connaît aussi la persistance Room ?",
+      "postId": 201,
+      "timestamp": "2026-06-29T10:15:00Z"
+    },
+    {
+      "id": 302,
+      "author": "Mamadou Tassini",
+      "content": "Oui Amina, le Tuteur IA est indexé sur tous nos documents et guides officiels intégrés !",
+      "postId": 201,
+      "timestamp": "2026-06-29T10:30:00Z"
+    }
+  ]
+}

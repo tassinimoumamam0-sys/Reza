@@ -1,0 +1,6 @@
+{
+  "name": "Educ-Africa",
+  "description": "Plateforme SaaS éducative et IA Tuteur pour étudiants ENA/UAC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
